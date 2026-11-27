@@ -34,9 +34,9 @@
   margin: 1.55em 0 0.7em;
 }
 .article h1 {
-  font-size: 2em;
+  font-size: 1.875em;
   margin-bottom: 0.5em;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.01em;
 }
 .article h2 {
   font-size: 1.5em;
@@ -239,9 +239,6 @@
 .article[data-theme="forest"] {
   font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
 }
-.article[data-theme="forest"] h1 {
-  font-size: 2.1em;
-}
 .article[data-theme="forest"] h2 {
   padding-bottom: 0.3em;
 }
@@ -270,7 +267,7 @@
 .article[data-theme="ink"] h1 {
   text-align: center;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.05em;
   padding: 1em 0;
   border-top: 1px solid #b8ad94;
   border-bottom: 1px solid #b8ad94;
@@ -340,7 +337,7 @@
 }
 .article[data-theme="violet"] h1 {
   text-align: center;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.04em;
 }
 .article[data-theme="violet"] h2 {
   border: 1px solid var(--accent);
@@ -429,7 +426,7 @@
   border-top: 5px solid #222;
   border-bottom: 1px solid #222;
   padding: 0.6em 0;
-  font-size: 2.2em;
+  font-size: 1.9375em;
 }
 .article[data-theme="press"] h2 {
   text-align: center;
