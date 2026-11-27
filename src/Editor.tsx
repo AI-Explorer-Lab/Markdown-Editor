@@ -113,8 +113,13 @@ export function Editor({
               fontFamily: '"SFMono-Regular",Consolas,"PingFang SC",monospace',
               lineHeight: "1.95",
             },
-            ".cm-content": { padding: "22px 0" },
-            ".cm-line": { padding: "0 22px 0 12px" },
+            // The selection layer measures the content box in viewport pixels.
+            // Keep the side margins outside it so zoom scales every row equally.
+            ".cm-content": {
+              padding: "22px 0",
+              margin: "0 22px 0 12px",
+            },
+            ".cm-line": { padding: "0" },
             ".cm-gutters": {
               backgroundColor: "var(--editor-gutter, #f6f8fa)",
               color: "var(--editor-muted, #a0a9b4)",
@@ -124,10 +129,18 @@ export function Editor({
             ".cm-activeLine": {
               backgroundColor: "var(--editor-active, #edf3ef77)",
             },
+            ".cm-scroller:has(.cm-selectionBackground) .cm-activeLine": {
+              backgroundColor: "transparent",
+            },
             ".cm-activeLineGutter": { backgroundColor: "transparent" },
             "&.cm-focused": { outline: "none" },
             ".cm-selectionBackground": {
               backgroundColor: "var(--editor-selection, #dcebdd)!important",
+            },
+            // Overlap adjoining rectangles at fractional display scales.
+            ".cm-selectionBackground:not(:last-child)": {
+              boxSizing: "content-box",
+              borderBottom: "1px solid var(--editor-selection, #dcebdd)",
             },
           }),
         ],
