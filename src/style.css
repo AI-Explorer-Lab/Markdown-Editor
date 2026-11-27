@@ -270,6 +270,29 @@ kbd {
   zoom: var(--editor-zoom);
   height: 100%;
 }
+.editor-host .cm-foldGutter .cm-gutterElement > span {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  width: 1em;
+  height: 1lh;
+  padding: 0;
+  overflow: hidden;
+  text-indent: -9999px;
+}
+.editor-host .cm-foldGutter .cm-gutterElement > span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.85em;
+  height: 0.85em;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.editor-host .cm-foldGutter span[title="Unfold line"]::before {
+  transform: rotate(-90deg);
+}
 .resize-handle {
   border-left: 1px solid #e8ecee;
   border-right: 1px solid #e8ecee;

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import HomePage, { type EditorAction, type EditorEntry } from "./HomePage";
 import { api } from "./api";
 import {
@@ -26,6 +26,14 @@ export default function AuthGate() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const backdropPointer = useRef<number | null>(null);
+  function cancelAccount() {
+    if (busy) return;
+    setAccountOpen(false);
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+  }
   async function enter(name: string) {
     await syncLibrary();
     setUser(name);
@@ -137,6 +145,27 @@ export default function AuthGate() {
           role="dialog"
           aria-modal="true"
           aria-label="账号设置"
+          onPointerDown={(e) => {
+            backdropPointer.current =
+              !busy &&
+              e.isPrimary &&
+              e.button === 0 &&
+              e.target === e.currentTarget
+                ? e.pointerId
+                : null;
+          }}
+          onPointerUp={(e) => {
+            if (e.pointerId !== backdropPointer.current || e.target !== e.currentTarget)
+              backdropPointer.current = null;
+          }}
+          onPointerCancel={() => {
+            backdropPointer.current = null;
+          }}
+          onClick={(e) => {
+            if (backdropPointer.current !== null && e.target === e.currentTarget)
+              cancelAccount();
+            backdropPointer.current = null;
+          }}
         >
           <form
             className="login-card"
@@ -233,12 +262,7 @@ export default function AuthGate() {
               disabled={busy}
               type="button"
               className="account-cancel"
-              onClick={() => {
-                setAccountOpen(false);
-                setCurrentPassword("");
-                setNewPassword("");
-                setConfirmPassword("");
-              }}
+              onClick={cancelAccount}
             >
               取消
             </button>
